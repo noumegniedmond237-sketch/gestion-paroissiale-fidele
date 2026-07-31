@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary-color: #3b6e36;
+    --primary-strong: #2b5227;
+    --primary-soft: #edf7eb;
+    --primary-softer: #f0fdf4;
+    --secondary-color: #d97706;
+    --accent-color: #be123c;
+    --dark-color: #1e293b;
+    --light-color: #f8fafc;
+    --success-color: #10b981;
+    --info-color: #0284c7;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --text-color: #1e293b;
+    --muted-text: #64748b;
+    --bg-overlay: rgba(255, 255, 255, 0.45);
+    --surface-color: #ffffff;
+    --surface-muted: #f8fafc;
+    --surface-subtle: #f1f5f9;
+    --border-color: #e2e8f0;
+}
+
+.dark {
+    --primary-color: #5aa050;
+    --primary-strong: #8fcd82;
+    --primary-soft: rgba(59, 110, 54, 0.28);
+    --primary-softer: rgba(59, 110, 54, 0.22);
+    --secondary-color: #f5a623;
+    --accent-color: #e3496b;
+    --dark-color: #f1f5f9;
+    --light-color: #0f172a;
+    --success-color: #34d399;
+    --info-color: #38bdf8;
+    --warning-color: #fbbf24;
+    --danger-color: #f87171;
+    --text-color: #e2e8f0;
+    --muted-text: #94a3b8;
+    --bg-overlay: rgba(2, 6, 23, 0.66);
+    --surface-color: #1e293b;
+    --surface-muted: #0f172a;
+    --surface-subtle: #334155;
+    --border-color: #334155;
+}
+
+html, body, button, input, select, textarea, header, aside, main, div, span, p, h1, h2, h3, h4, h5, h6, th, td, a {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease, box-shadow 0.25s ease;
+}
+
+body {
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-image: url('https://res.cloudinary.com/dijdlwwhc/image/upload/v1783952109/background_cmimsb.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Semi-transparent overlay to ensure legibility */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-overlay);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Scrollbars adaptées au thème */
+.dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+.dark ::-webkit-scrollbar-track { background: #0f172a; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Barre de couleur thématique du sidebar (nouvelle palette en dark) */
+.dark .login-container::before {
+    background: linear-gradient(90deg, #5aa050, #f5a623, #e3496b);
+}
+
+.login-container {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 36px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.dark .login-container {
+    background: rgba(15, 23, 42, 0.94);
+    border-color: rgba(51, 65, 85, 0.8);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #3b6e36, #d97706, #be123c);
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    background-image: url('https://res.cloudinary.com/dijdlwwhc/image/upload/v1783952109/background_cmimsb.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px white, 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.dark .logo {
+    box-shadow: 0 0 0 4px #1e293b, 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .sidebar {
+    background-color: rgba(15, 23, 42, 0.9);
+    border-right-color: rgba(51, 65, 85, 0.8);
+}
+
+.nav-link {
+    cursor: pointer;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #475569;
+    font-weight: 500;
+}
+
+.dark .nav-link {
+    color: #94a3b8;
+}
+
+.nav-link:hover {
+    background-color: #f1f5f9;
+    color: #3b6e36;
+    transform: translateX(3px);
+}
+
+.dark .nav-link:hover {
+    background-color: #1e293b;
+    color: #5aa050;
+}
+
+.nav-link.active {
+    background-color: #edf7eb;
+    font-weight: 700;
+    color: #3b6e36;
+    box-shadow: inset 3px 0 0 #3b6e36;
+}
+
+.dark .nav-link.active {
+    background-color: rgba(59, 110, 54, 0.22);
+    color: #8fcd82;
+    box-shadow: inset 3px 0 0 #5aa050;
+}
+
+.stat-card {
+    transition: all 0.25s ease;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+    background: white;
+}
+
+.dark .stat-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.06);
+}
+
+.dark .stat-card:hover {
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.4);
+}
+
+.membre-card {
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.dark .membre-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.membre-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+}
+
+.dark .membre-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    border-color: #475569;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Media Print Rules */
+@media print {
+    body {
+        background: white !important;
+    }
+    body::before, .sidebar, header, .no-print, button, form {
+        display: none !important;
+    }
+    main {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .card, .membre-card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+}
+
