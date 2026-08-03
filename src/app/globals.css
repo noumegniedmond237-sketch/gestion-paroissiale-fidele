@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary-color: #3b6e36;  
+    --secondary-color: #d97706;  
+    --accent-color: #be123c;  
+    --dark-color: #1e293b;  
+    --light-color: #f8fafc;  
+    --success-color: #10b981;  
+    --info-color: #0284c7;  
+    --warning-color: #f59e0b;  
+    --danger-color: #ef4444;  
+    --text-color: #1e293b;  
+    --muted-text: #64748b;  
+}
+
+body {
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-image: url('/assets/parish-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Semi-transparent overlay to ensure legibility */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.login-container {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 36px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #3b6e36, #d97706, #be123c);
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    background-image: url('/assets/parish-background.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px white, 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sidebar {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.nav-link {
+    cursor: pointer;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #475569;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: #f1f5f9;
+    color: #3b6e36;
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background-color: #edf7eb;
+    font-weight: 700;
+    color: #3b6e36;
+    box-shadow: inset 3px 0 0 #3b6e36;
+}
+
+.stat-card {
+    transition: all 0.25s ease;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+    background: white;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.06);
+}
+
+.membre-card {
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.membre-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Media Print Rules */
+@media print {
+    body {
+        background: white !important;
+    }
+    body::before, .sidebar, header, .no-print, button, form {
+        display: none !important;
+    }
+    main {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .card, .membre-card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+}
+

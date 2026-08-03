@@ -1,0 +1,6 @@
+{
+  "name": "Fidélité - Gestion Paroissiale",
+  "description": "Application de gestion paroissiale et de fidélité pour le suivi des fidèles, des groupes, des offrandes et de la Sainte Cène.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
